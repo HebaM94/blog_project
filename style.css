@@ -1,0 +1,685 @@
+/*the entire webpage */
+/* which targets the highest-level element in a document. In HTML, this is the <html> element.
+The primary use of :root is to declare CSS custom properties (variables) with a global scope,
+making them accessible throughout the entire stylesheet*/
+:root {
+    /* Define color variables for consistent theming across the website */
+    --color-primary: #F0A135;
+    --color-primary-light: hsla(43, 92%, 62%, 0.792);
+    --color-primary-variant: #8e610e;
+    --color-cyan: #79C4C1;
+    --color-cyan-light: hsla(179, 87%, 46%, 0.15);
+    --color-blue: #327D9E;
+    --color-blue-light: hsla(202, 100%, 38%, 0.15);
+    --color-gray-900: #1e4f66;
+    --color-gray-700: #2b5c7c;
+    --color-gray-300: rgba(242, 249, 254, 0.3);
+    --color-gray-200: rgba(242, 242, 254, 0.7);
+    --color-white: #F4F6E0;
+    --color-bg: #213E58;
+
+
+    /*This defines a default animation transition.
+    *Meaning:
+    *all → apply to all properties
+    *300ms → duration (0.3 seconds)
+    *ease → smooth animation */
+    --transition: all 300ms ease;
+
+    /* Define container width variables for responsive design These define layout sizes.
+    *Explanation
+    *--container-width-lg → large screens (desktop)
+    *--container-width-md → medium screens (tablet)
+    *--form-width → form width */
+
+    --container-width-lg: 74%;
+    --container-width-md: 88%;
+    --form-width: 40%;
+
+    /* Define border radius variables for card elements These control the roundness of card corners.
+    *rem = relative unit based on root font size */
+    --card-border-radius-1: 0.3rem;
+    --card-border-radius-2: 0.5rem;
+    --card-border-radius-3: 0.8rem;
+    --card-border-radius-4: 2rem;
+    --card-border-radius-5: 5rem;
+}
+
+/*selects all HTML elements on the page*/
+* {
+    margin: 0;  /*remove space outside elements (between them)*/
+    padding: 0; /*remove space inside elements*/
+    outline: 0;  /*remove the focus line (like the blue line around buttons when clicking)*/
+    border: 0;  /* remove visible line around the element*/
+    appearance: 0; /*remove default browser styling (like default button styles)*/
+    list-style: none;  /*remove default list styling (bullets or numbers)*/
+    text-decoration: none;  /*remove underlines from links*/
+    box-sizing: border-box;  /*make width & height include padding and border (easier sizing)*/
+}
+
+body {
+    background-color: var(--color-bg);  /*set the background color of the entire webpage*/
+    color: var(--color-gray-200);  /*set the default text color for the webpage*/
+    font-family: 'Montserrat', sans-serif;  /*set the default font for the webpage to 'Montserrat' with a fallback to sans-serif */
+    line-height: 1.6;  /*set the line height for better readability by increasing the space between lines of text*/
+    overflow: auto;  /*prevent scrolling on the webpage, ensuring that all content fits within the viewport without overflow*/
+    font-size: 0.9rem;  /*set the base font size for the webpage to 0.9 times the default size, making text slightly smaller than the default */ 
+}
+
+.container {
+    width: var(--container-width-lg);  /*set the width of the container to the defined variable for large screens*/
+    max-width: 1800px;  /*set a maximum width for the container to prevent it from becoming too wide on very large screens*/
+    margin: 0 auto;  /* 0 top and bottom margin and auto left and right (center)*/
+}
+
+section {
+    margin-top: 3rem;  /*add space above each section to separate it from the previous content*/
+    width:100vw;  /*vw (viewpoet = screen width) to 100% of the screen width*/
+}
+
+h1, h2, h3, h4, h5 {
+    color: var(--color-white);  /*set the color of all heading levels (h1, h2, h3) to the defined primary color variable*/
+    line-height: 1.3;
+}
+
+h1 {
+    font-size: 3rem;  /*set the font size for h1 headings to 2.5 times the base font size, making them larger and more prominent*/
+    margin: 1rem 0;  /*add vertical spacing above and below h1 headings to separate them from other content*/
+}
+
+h2 {
+    font-size: 1.7rem;  /*set the font size for h1 headings to 2.5 times the base font size, making them larger and more prominent*/
+    margin: 1rem 0;  /*add vertical spacing above and below h1 headings to separate them from other content*/
+}
+
+h3 {
+    font-size: 1.1rem;  /*set the font size for h1 headings to 2.5 times the base font size, making them larger and more prominent*/
+    margin: 0.8rem 0 0.5rem;  /*add vertical spacing above and below h1 headings to separate them from other content*/
+}
+
+h4 {
+    font-size: 1rem;  /*set the font size for h1 headings to 2.5 times the base font size, making them larger and more prominent*/
+}
+
+a { 
+    color: var(--color-white);  /*set the color of all anchor (link) elements to the defined primary color variable*/
+    transition: var(--transition);  /*apply the defined transition effect to anchor elements for smooth interactions (e.g., on hover)*/
+}
+
+img {
+    display: block;  /*Makes the image behave like a block element, allowing them to take up the full width of their container, Moves to a new line, and No small space under the image*/
+    width: 100%;  /*Makes the image fill its container (grows and shrink to fit)*/
+    object-fit: cover;  /*Makes the image fill the space without stretching*/
+}
+
+/* ==== Start Nav Styling ====*/
+nav {
+    background-color: var(--color-primary);  /*set the background color of the navigation bar to the defined background color variable*/
+    width: 100vw;  /*set the width of the navigation bar to 100% of the viewport width, ensuring it spans the entire width of the page*/
+    height: 4.5rem;  /*set a fixed height for the navigation bar to maintain consistency across different screen sizes*/
+    position: fixed;
+    top: 0;  /*position the navigation bar at the top of the viewport, making it always visible as users scroll down the page*/
+    z-index: 10; /*set a high z-index value to ensure the navigation bar appears above other content on the page, preventing it from being overlapped by other elements*/
+    box-shadow: 0 1rem 1rem rgba(0, 0, 0, 0.2);  /*add a subtle shadow below the navigation bar for depth and separation from the content below*/
+}
+
+nav button {
+    display: none;  /*hide the navigation button by default, typically used for mobile navigation toggling*/
+}
+
+.nav__container {
+    display: flex;  /*use flexbox to layout the navigation container, allowing for flexible alignment and spacing of child elements*/
+    align-items: center;  /*vertically center the items within the navigation container for a balanced appearance*/
+    justify-content: space-between;  /*distribute space between child elements, placing them at the start and end of the container for a clean layout*/
+    height: 100%;  /*set the height of the navigation container to match the height of the navigation bar, ensuring it fills the entire vertical space*/
+}
+
+.avatar {
+    width: 3rem;  /*set a fixed width for avatar images, ensuring they are consistently sized across the navigation bar*/
+    aspect-ratio: 1/1;  /*forces the height to equal the width*/
+    border-radius: 50%;  /*turns the square into a circle*/
+    overflow: hidden;  /*hides any part of the image that is outside the circle*/
+    border: 0.3rem solid var(--color-bg);  /*add a white border around avatar images*/
+}
+
+.nav__logo {
+    font-size: 1.2rem;  /*set the font size for the navigation logo to make it prominent and easily recognizable*/
+    font-weight: 600;  /*make the navigation logo text bold to enhance visibility and emphasis*/
+}
+
+.nav__items {
+    display: flex;  /*use flexbox to layout the navigation items, allowing for flexible alignment and spacing of child elements*/
+    align-items: center;  /*vertically center the navigation items within their container for a balanced appearance*/
+    gap: 4rem;  /*add horizontal spacing between navigation items to prevent them from appearing too close together*/
+}
+
+.nav__profile {
+    position: relative;  /*Make .nav__profile a reference point for something inside it, usually dropdown menu*/
+    cursor: pointer;  /*change the cursor to a pointer when hovering over the profile section, indicating that it is interactive (e.g., for a dropdown menu)*/
+}
+
+.nav__profile ul {
+    position: absolute; /*position the dropdown menu absolutely within the .nav__profile container, allowing it to be positioned relative to the profile section*/
+    top: 125%;  /*position the dropdown menu just below the profile section for easy access*/
+    right: 0;  /*align the dropdown menu to the right edge of the profile section for a clean and organized layout*/
+    display: flex;  /*use flexbox to layout the dropdown menu items, allowing for flexible alignment and spacing of child elements*/
+    flex-direction: column;  /*stack the dropdown menu items vertically for a traditional dropdown appearance*/
+    box-shadow: 0 3rem 3rem rgba(0, 0, 0, 0.4);  /*add a shadow to the dropdown menu for depth and separation from the background*/
+    visibility: hidden;  /*hide the dropdown menu by default, making it visible only when the profile section is hovered over*/
+    opacity: 0;  /*set the initial opacity of the dropdown menu to 0, making it invisible until it is triggered to appear (e.g., on hover)*/
+    transition: var(--transition);  
+}
+
+/* show nav ul when nav profile is hovered*/
+.nav__profile:hover > ul {
+    visibility: visible;
+    opacity: 1;  
+}
+
+.nav__profile ul li a{
+    padding: 1rem;  /*add padding to dropdown menu items for better spacing and clickability*/
+    background: var(--color-gray-900);  /*set the text color of dropdown menu items to the defined primary color variable for visibility against the background*/
+    display:  block;
+    width: 100%;  /*make dropdown menu items take up the full width of the dropdown container for easier clicking and a cleaner look*/  
+}
+
+.nav__profile ul li:last-child a {
+    background: var(--color-cyan);  /*set the text color of dropdown menu items to the defined primary color variable for visibility against the background*/
+    color: var(--color-bg);
+}
+
+/* ==== Start Featured Styling ====*/
+/* ==== Category Button ====*/
+
+.category__button {
+    background: var(--color-primary-variant);  /*set the background color of category buttons to the defined primary variant color variable for visual distinction*/
+    color: var(--color-primary);
+    display: inline-block;
+    padding: 0.5rem 1rem;  /*add vertical and horizontal padding to category buttons for better spacing and clickability*/
+    border-radius: var(--card-border-radius-2);
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-align: center;  /*center the text within category buttons for a balanced appearance*/
+}
+
+.category__button:hover {
+    color: var(--color-white);
+}
+
+/*===== General Post =====*/
+.post__thumbnail {
+    border-radius: var(--card-border-radius-5) 0;
+    border: 1rem solid var(--color-gray-900);
+    overflow: hidden;
+    margin-bottom: 1.6rem;
+}
+
+.post:hover .post__thumbnail img{
+    filter: saturate(0);
+    transition: filter 500ms ease;
+}
+
+.post__author {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.2rem;
+}
+
+.post__author-avatar {
+    width: 2.5rem;
+    aspect-ratio: 1/1;
+    border-radius: var(--card-border-radius-3);
+    overflow: hidden;
+    border: 0.3rem solid var(--color-bg);
+}
+
+/*===== Featured =====*/
+.featured {
+    margin-top: 8rem;
+}
+
+.featured__container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+}
+
+.featured .post__thumbnail {
+    height: fit-content;
+}
+
+/*===== Posts =====*/
+
+.posts__container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4rem;
+    margin-top: 4rem;
+}
+
+/* ===== Category Buttons =====*/
+
+.category__buttons {
+    padding: 4rem 0;
+    border-top: 2px solid var(--color-gray-900);
+    border-bottom: 2px solid var(--color-gray-900);
+}
+
+.category__buttons-container {
+    width: fit-content;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+/* ===== Footer =====*/
+
+footer {
+    background: var(--color-gray-900);
+    padding: 5rem 0;
+    box-shadow: inset 0 1.5rem 1.5rem rgba(0, 0, 0, 0.2);
+}
+
+.footer__socials {
+    margin-inline: auto;
+    width: fit-content;
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5rem;
+}
+
+.footer__socials a {
+    background: var(--color-bg);
+    border-radius: 50%;
+    width: 3.2rem;
+    height: 3.2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.footer__socials a:hover {
+    background: var(--color-cyan);
+}
+
+.footer__container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    text-align: center;
+}
+
+footer h4 {
+    color: var(--color-white);
+    margin-bottom: 0.6rem;
+}
+
+footer ul li{
+    padding: 0.4rem 0;
+}
+
+footer ul a {
+    opacity: 0.75;
+}
+
+footer ul a:hover {
+    letter-spacing: 0.2rem;
+    opacity: 1;
+}
+
+.footer__copyright {
+    text-align: center;
+    padding: 1.5rem 0;
+    border-top: 2px solid var(--color-bg);
+    margin-top: 4rem;
+}
+
+/* ===== Search Bar =====*/
+
+.search__bar {
+    margin-top: 7rem;
+}
+
+.search__bar-container {
+    width: 30rem;
+    position: relative;
+    background: var(--color-gray-900);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+    padding: 0.6rem 1rem;
+    border-radius: var(--card-border-radius-2);
+    color: var(--color-gray-300);
+}
+
+.search__bar-container > div {
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.search__bar input {
+    background: transparent;
+    margin-left: 0.7rem;
+    padding: 0.5rem;
+    width: 100%;
+}
+
+.search__bar ::placeholder {
+    color: var(--color-gray-300)
+}
+
+.btn {
+    display: inline-block;
+    width: fit-content;
+    padding: 0.5rem 1.2rem;
+    background: var(--color-primary);
+    border-radius: var(--card-border-radius-2);
+    cursor: pointer;
+    transition: var(--transition);
+    color: var(--color-white)
+}
+
+/* ===== Single Post =====*/
+
+.singlepost {
+    margin: 6rem 0 2rem;
+}
+
+.singlepost__container {
+    width: var(--form-width);
+    background: var(--color-gray-900);
+    padding: 1rem 2rem 2rem;
+}
+
+.singlepost__thumbnail {
+    margin: 1.5rem 0 1rem;
+}
+
+.singlepost__container p {
+    margin-top: 1rem;
+    line-height: 1.7;
+}
+
+/* ===== Category Posts =====*/
+
+.category__title {
+    height: 15rem;
+    margin-top: 4.5rem;
+    background: var(--color-gray-900);
+    display: grid;
+    place-items: center;
+}
+
+/* ===== Empty Pages =====*/
+
+.empty__page {
+    height: 70vh;
+    display: grid;
+    place-items: center;
+}
+
+/* ===== General Form =====*/
+
+.form__section {
+    display: grid;
+    place-items: center;
+    height: 100vh;
+}
+.form__section-container {
+    width: var(--form-width);
+}
+
+.alert__message {
+    background: var(--color-primary);
+    color: var(--color-white);
+    padding: 0.8rem 1.4rem;
+    border-radius: var(--card-border-radius-2);
+    margin-bottom: 1rem;
+}
+
+.alert__message.error {
+    background: var(--color-cyan-light);
+    color: var(--color-cyan);
+}
+
+.alert__message.success {
+    background: var(--color-blue-light);
+    color: var(--color-blue);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.form__control {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.form__control.inline {
+    flex-direction: row;
+    align-items: center;
+}
+
+input, textarea, select {
+    background: var(--color-gray-900);
+    color: var(--color-white);
+    padding: 0.8rem 1.4rem;
+    border-radius: var(--card-border-radius-2);
+    resize: none;
+    color: var(--color-white);
+}
+select {
+    height: 2.8rem;
+}
+
+.form__selection small{
+    margin-top: 1rem;
+    display: block;
+}
+
+.form__section small a {
+    color: var(--color-primary);
+}
+
+/* ===== Media Queries (Medium Devices) =====*/
+
+@media screen and (max-width: 1024px) {
+    .container {
+        width: var(--container-width-md);  /*set the container width to the defined variable for medium screens when the viewport width is 1024px or less*/
+    }
+
+    h2 {
+        font-size: 1.6rem;  /*reduce the font size of h2 headings to 1.5 times the base font size for better readability on medium screens*/
+    }
+
+    h3 {
+        font-size: 1.2rem;
+    }
+
+    h5 {
+        font-size: 0.8rem;
+    }
+
+    nav button {
+        display: inline-block;
+        font-size: 1.5rem;
+        background: transparent;
+        color: var(--color-white);
+        cursor: pointer;
+    }
+
+    nav button#close__nav-btn {
+        display: none;
+    } 
+
+    .nav__container {
+        position: relative;
+    }
+
+    .nav__items {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        flex-direction: column;
+        width: 12rem;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 0;
+        display: none;
+    }
+
+    .nav__items li {
+        height: 4.5rem;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        box-shadow: -2rem 3rem 7rem rgba(0, 0, 0, 0.7);
+        background: var(--color-gray-900);
+        border-top: 1px solid var(--color-bg);
+        animation: animateDropdown 400ms 0s ease forwards;
+        opacity: 0;
+        transform-origin: top;
+    }   
+
+    /* Animation delay on each item on the list */
+
+    .nav__items li:nth-child(2) {
+        animation-delay: 200ms;
+    }
+
+    .nav__items li:nth-child(3) {
+        animation-delay: 400ms;
+    }
+    .nav__items li:nth-child(4) {
+        animation-delay: 600ms;
+    }
+
+    .nav__items li:nth-child(5) {
+        animation-delay: 800ms;
+    }
+    
+    /* nav dropdown animation */
+
+    @keyframes animateDropdown {
+    0% {
+        transform: rotateX(90deg);}  
+    100% {
+        transform: rotateX(0deg);   
+        opacity: 1;   
+    }
+ } 
+
+    .nav__items li a {
+        border-radius: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--color-gray-900);
+        padding: 0 2rem;
+        display: flex;
+        align-items: center;
+    }
+
+    .nav__profile {
+        background: var(--color-gray-900);
+    }
+
+    .nav__profile ul {
+        top: 100%;
+        width: 100%;
+    }
+
+    .nav__profile avatar {
+        margin-left: 2rem;
+        border: 0;
+    }
+
+    .featured__container {
+        gap: 3rem;
+    }
+
+    .posts__container {
+        grid-template-columns: 1fr 1fr;  /*change the grid layout to a single column for posts on medium screens for better readability and stacking*/
+        gap: 3rem;
+    }
+
+    .footer__container {
+        grid-template-columns: 1fr 1fr;  /*change the grid layout to a single column for footer sections on medium screens for better readability and stacking*/
+        gap: 3rem;
+    }
+
+    /* ==== Blog ==== */
+
+    .search__bar-container {
+        width: 60%;
+    }
+
+    /* ==== General Form ==== */
+
+    .form__section-container {
+        padding: 3rem;
+    }
+
+}
+
+/* ===== Media Queries (Small Devices) =====*/
+
+@media screen and (max-width: 600px) {
+    section {
+        margin-top: 2rem;  /*reduce the top margin of sections to 2rem for better spacing on small screens*/
+    }
+
+    h1 {
+        font-size: 2rem;  /*reduce the font size of h1 headings to 2 times the base font size for better readability on small screens*/
+    }
+
+    .featured {
+        margin-top: 6rem;  /*reduce the top margin of the featured section to 4rem for better spacing on small screens*/    
+    }
+
+    .featured__container {
+        gap: 0;  /*reduce the gap between featured posts to 2rem for better spacing on small screens*/ 
+        grid-template-columns: 1fr;
+    }
+
+    .posts__container {
+        grid-template-columns: 1fr;  /*change the grid layout to a single column for posts on small screens for better readability and stacking*/
+        gap: 2rem;
+    }
+
+     .footer__container {
+        grid-template-columns: 1fr;  /*change the grid layout to a single column for footer sections on small screens for better readability and stacking*/
+        align-items: center;
+        gap: 2rem;
+        text-align: center;
+     }
+
+     .category__buttons-container {
+        grid-template-columns: 1fr 1fr;  /*change the grid layout to a single column for category buttons on small screens for better readability and stacking*/
+     }
+
+     /* ==== Blog ==== */
+
+    .search__bar-container {
+        width: var(--container-width-md);  /*set the width of the search bar container to the defined variable for medium screens when the viewport width is 600px or less*/
+    }
+
+        /* ===== Single Post =====*/
+    .singlepost__container {
+        background-color: transparent;  /*set the background color of the single post container to transparent for better integration with the overall design on small screens*/
+        padding: 0;  /*remove padding from the single post container for better use of space on small screens*/
+    }
+
+        /* ==== General Form ==== */
+
+    .form__section-container {
+        padding: 0;
+    }
+
+}
