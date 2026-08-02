@@ -6,13 +6,14 @@ $pass = $_POST['password'] ?? '';  // IF NOT PASSWORD TEHN ASSIGN EMPTY STRING T
 
 $error= '';
 
-require 'config.php';  // INCLUDE THE CONFIG FILE TO CONNECT TO THE DATABASE
+require '../config.php';  // INCLUDE THE CONFIG FILE TO CONNECT TO THE DATABASE
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // CHECK IF THE REQUEST METHOD IS POST
      if (empty($email) || empty($pass)) {  // CHECK IF THE EMAIL OR PASSWORD IS EMPTY
         $error = "Email and password are required.";
 
-    } else if (emailExists($conn, $email)) {  // CHECK IF THE EMAIL ALREADY EXISTS IN THE DATABASE
+       // only run database code if connection actually worked ($conn is an instance of PDO)
+    } else if ($conn instanceof PDO && emailExists($conn, $email)) {  // CHECK IF THE EMAIL ALREADY EXISTS IN THE DATABASE
         $stmt = $conn->prepare("SELECT * FROM users WHERE email=?");  // PREPARE THE SQL STATEMENT
         $stmt->execute([$email]); // EXECUTE THE STATEMENT
         $user = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -30,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // CHECK IF THE REQUEST METHOD IS P
     }   
 }
 
-function emailExists(PDO $pdo, string $email): bool {
+function emailExists(?PDO $pdo, string $email): bool {
     $stmt = $pdo->prepare("SELECT 1 FROM users WHERE email=?");
     $stmt->execute([$email]); 
     return $stmt->fetchColumn();
