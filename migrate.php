@@ -2,19 +2,21 @@
 $servername = "localhost";
 $username = "root";
 $password = "root";
+$conn = null;
 
 try {
-  $conn = new PDO("mysql:host=$servername", $username, $password);
+  $conn = new PDO("mysql:host=$servername; port=8889", $username, $password);
   $conn -> setAttribute(PDO:: ATTR_ERRMODE, PDO :: ERRMODE_EXCEPTION);
 } catch (PDOException $e) {
     echo "Connection Faild: " . $e->getMessage();
+    exit;
 }
 
 try {
     $sql = "CREATE DATABASE IF NOT EXISTS blog";
     $conn->exec($sql);
     $conn->exec("USE blog");
-    echo "Database created and sel                                       ected successfully";  
+    echo "Database created and selected successfully";  
 } catch (PDOException $e) {
     echo "Error creating database: " . $e->getMessage();
 }
@@ -25,7 +27,7 @@ try {
         email VARCHAR(255) NOT NULL,
         password VARCHAR(255) NOT NULL
     )";
-    $sql2 = "CREATE TABLE IF NOT EXISTS tasks (
+    $sql2 = "CREATE TABLE IF NOT EXISTS posts (
         id INT(11) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
         user_id INT(11) UNSIGNED NOT NULL,
         task VARCHAR(255) NOT NULL,
